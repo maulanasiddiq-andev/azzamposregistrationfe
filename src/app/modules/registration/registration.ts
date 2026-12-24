@@ -71,7 +71,7 @@ export class Registration implements OnInit {
   onTimezoneSelected(timezone: { id: number; name: string; } | null) {
     if (!timezone) return;
 
-    this.form.controls.timezone.setValue(timezone.name)
+    this.form.controls.timezoneName.setValue(timezone.name);
   }
 
   onSubmit() {
