@@ -1,27 +1,22 @@
-<div class="form-group" [class.mb-cos]="padding()">
+<div class="ui-field" [class.ui-field--spaced]="padding()">
   @if (titleInput()) {
-    <label class="form-control-label d-flex">
-      <p
-        class="text-capitalize font-14 fw-semi-bold mt-0 mb-1 me-1 title-cos"
-        [class.fw-normal]="isWa()"
-      >
-        {{ titleInput() }}
-      </p>
+    <label class="ui-label" [class.ui-label--regular]="isWa()">
+      <span>{{ titleInput() }}</span>
 
       @if (required()) {
-        <span class="text-danger me-1">*</span>
+        <span class="ui-required" aria-hidden="true">*</span>
       }
     </label>
   }
 
   @if (!disabled()) {
-    <div class="input-group input-group-merge">
+    <div class="ui-input-group">
       <select
-        class="form-select"
+        class="ui-control ui-select"
         [attr.name]="name()"
         [formControl]="inputControl()"
         [class.is-invalid]="isShowError()"
-        [ngClass]="{ 'font-12 wa-padding wa-custom-border': isWa() }"
+        [ngClass]="{ 'ui-control--compact': isWa() }"
       >
         <option [ngValue]="''" disabled>{{ placeholder() }}</option>
         @for (option of options(); track getValue(option)) {
@@ -30,24 +25,31 @@
       </select>
     </div>
   } @else {
-    <div class="input-group input-group-merge">
+    <div class="ui-input-group">
       <input
-        class="form-control"
+        class="ui-control"
         disabled
         type="text"
         [attr.name]="name()"
         [attr.placeholder]="placeholder()"
         [value]="valuetext() ?? ''"
-        [ngClass]="{ 'wa-padding wa-custom-border font-12': isWa() }"
+        [ngClass]="{ 'ui-control--compact': isWa() }"
       />
     </div>
   }
 
   @if (isShowError()) {
-    <div class="text-danger font-13">{{ errorMessage() }}</div>
+    <div class="ui-error" role="alert">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="12" cy="12" r="10" />
+        <path d="M12 8v4" />
+        <path d="M12 16h.01" />
+      </svg>
+      <span>{{ errorMessage() }}</span>
+    </div>
   }
 
   @if (desc()) {
-    <p class="text-muted font-12 mt-1 fw-light" [class.mb-0]="isWa()">{{ desc() }}</p>
+    <p class="ui-hint" [class.mb-0]="isWa()">{{ desc() }}</p>
   }
 </div>

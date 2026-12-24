@@ -1,0 +1,75 @@
+// ============================================================================
+// Utility Classes — Lightweight, Reusable Helpers
+// ============================================================================
+
+.text-subtle {
+  color: var(--color-text-secondary);
+}
+
+.text-muted-soft {
+  color: var(--color-text-muted);
+}
+
+.text-brand {
+  color: var(--color-primary);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.cursor-pointer {
+  cursor: pointer;
+}
+
+.elevation-xs {
+  box-shadow: var(--shadow-xs);
+}
+
+.elevation-sm {
+  box-shadow: var(--shadow-sm);
+}
+
+.elevation-md {
+  box-shadow: var(--shadow-md);
+}
+
+.elevation-lg {
+  box-shadow: var(--shadow-lg);
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.fade-in-up {
+  animation: fadeInUp var(--transition-slow) both;
+}
+
+// Legacy spacing / font helper compatibility
+.mb-cos {
+  margin-bottom: 0;
+}
+
+.font-12 {
+  font-size: var(--text-xs);
+}
+
+.font-13 {
+  font-size: var(--text-sm);
+}
+
+.font-14 {
+  font-size: var(--text-base);
+}
+
+.fw-semi-bold {
+  font-weight: var(--fw-semibold);
+}

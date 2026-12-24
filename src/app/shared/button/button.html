@@ -1,17 +1,17 @@
 <button
-  class="btn btn-lg btn-action d-flex justify-content-center align-items-center btn-height rounded"
-  [class]="fillClass()"
-  [class.w-100]="fullWidth()"
-  [class.px-2]="showIconOnly()"
-  [class.px-3]="!showIconOnly()"
+  class="ui-btn"
+  [class]="fillClass() + ' ' + sizeClass()"
+  [class.ui-btn--full]="fullWidth()"
+  [class.ui-btn--icon]="showIconOnly()"
+  [class.ui-btn--pill]="pill()"
   [attr.type]="type()"
   [disabled]="disabled()"
 >
   @if (iconShow()) {
-    <i [class]="iconName()"></i>
+    <i [class]="iconName()" aria-hidden="true"></i>
   }
 
   @if (!showIconOnly()) {
-    <p class="label-cos border-none" [class.font-14]="isWa()">{{ label() }}</p>
+    <span class="ui-btn__label" [class.font-14]="isWa()">{{ label() }}</span>
   }
 </button>

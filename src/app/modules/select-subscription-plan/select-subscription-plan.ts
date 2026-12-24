@@ -89,4 +89,16 @@ export class SelectSubscriptionPlan implements OnInit, AfterViewInit {
         }
       });
   }
+
+  goBack() {
+    this.#location.back();
+  }
+
+  formatPrice(price: number): string {
+    return new Intl.NumberFormat('id-ID', {
+      style: 'currency',
+      currency: 'IDR',
+      maximumFractionDigits: 0,
+    }).format(price ?? 0);
+  }
 }

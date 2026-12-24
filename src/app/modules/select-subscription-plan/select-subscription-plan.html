@@ -1,35 +1,141 @@
-<div class="row m-0 py-2">
-  @for (item of subscriptionPlan().items; track item.subscriptionPlanId) {
-    <div class="col-3">
-      <div 
-        class="card card-modern border-0 shadow-sm rounded-4 overflow-hidden" 
-        style="width: 20rem;" 
-        [class.card-selected]="item.subscriptionPlanId === selectedSubscriptionPlan()?.subscriptionPlanId"
-      >
-        <img src="https://picsum.photos/640/360" class="card-img-top" alt="Cover">
-        <div class="card-body p-4">
-          @if (item.isTrial) {
-            <span class="badge rounded-pill text-bg-primary mb-2">Trial</span>
-          }
+<div class="app-container app-container--lg fade-in-up">
+  <nav class="ui-stepper" aria-label="Tahapan pendaftaran">
+    <div class="ui-stepper__step is-completed">
+      <span class="ui-stepper__index" aria-hidden="true">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M20 6 9 17l-5-5" />
+        </svg>
+      </span>
+      <span class="ui-stepper__label">Informasi Tenant</span>
+    </div>
+    <span class="ui-stepper__connector is-completed" aria-hidden="true"></span>
+    <div class="ui-stepper__step is-active" aria-current="step">
+      <span class="ui-stepper__index">2</span>
+      <span class="ui-stepper__label">Pilih Paket</span>
+    </div>
+  </nav>
 
-          <h5 class="card-title fw-bold">{{ item.nama }}</h5>
-          @if (!item.isTrial) {
-            <p class="card-text text-secondary">{{ item.harga }}</p>
-          }
+  <header class="page-header">
+    <h1 class="page-header__title">Pilih Paket Langganan</h1>
+    <p class="page-header__subtitle">
+      Sesuaikan paket dengan kebutuhan bisnis Anda. Anda dapat meningkatkan paket kapan saja.
+    </p>
+  </header>
 
-          <p class="card-text">Aktif {{ item.masaAktif }} Hari</p>
+  @if (subscriptionPlan().items?.length) {
+    <div class="plan-grid">
+      @for (item of subscriptionPlan().items; track item.subscriptionPlanId) {
+        <article
+          class="ui-card ui-card--interactive"
+          [class.ui-card--selected]="!!item.subscriptionPlanId && item.subscriptionPlanId === selectedSubscriptionPlan().subscriptionPlanId"
+          (click)="onSelectSubscriptionPlan(item)"
+        >
+          <div class="plan-card__media">
+            <img src="https://picsum.photos/640/360" [alt]="item.nama" loading="lazy" />
+            <div class="plan-card__badges">
+              @if (item.isTrial) {
+                <span class="ui-badge ui-badge--warning">Trial</span>
+              } @else {
+                <span></span>
+              }
 
-          <div class="d-flex gap-2">
-            <button class="btn btn-primary rounded-pill px-4" (click)="onSelectSubscriptionPlan(item)">Pilih</button>
+              @if (!!item.subscriptionPlanId && item.subscriptionPlanId === selectedSubscriptionPlan().subscriptionPlanId) {
+                <span class="ui-badge ui-badge--success">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M20 6 9 17l-5-5" />
+                  </svg>
+                  Dipilih
+                </span>
+              }
+            </div>
           </div>
-        </div>
+
+          <div class="plan-card__body">
+            <h2 class="plan-card__title">{{ item.nama }}</h2>
+
+            @if (!item.isTrial) {
+              <p class="plan-card__price">{{ formatPrice(item.harga) }}</p>
+            } @else {
+              <p class="plan-card__price">Gratis</p>
+            }
+
+            <p class="plan-card__meta">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="10" />
+                <polyline points="12 6 12 12 16 14" />
+              </svg>
+              <span>Aktif {{ item.masaAktif }} Hari</span>
+            </p>
+
+            @if (item.features?.length) {
+              <ul class="plan-card__features">
+                @for (feat of item.features; track feat.feature) {
+                  <li class="plan-card__feature-item">
+                    <svg class="plan-card__feature-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M20 6 9 17l-5-5" />
+                    </svg>
+                    <span>{{ feat.name }}</span>
+                  </li>
+                }
+              </ul>
+            }
+
+            <div class="plan-card__footer">
+              <app-button
+                class="w-100"
+                [fullWidth]="true"
+                [pill]="true"
+                [label]="!!item.subscriptionPlanId && item.subscriptionPlanId === selectedSubscriptionPlan().subscriptionPlanId ? 'Paket Dipilih' : 'Pilih'"
+                [fillButton]="!!item.subscriptionPlanId && item.subscriptionPlanId === selectedSubscriptionPlan().subscriptionPlanId ? 'primary' : 'outline-primary'"
+                (click)="$event.stopPropagation(); onSelectSubscriptionPlan(item)"
+              ></app-button>
+            </div>
+          </div>
+        </article>
+      }
+    </div>
+  } @else {
+    <div class="empty-state">
+      <div class="empty-state__icon" aria-hidden="true">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect width="18" height="18" x="3" y="3" rx="2" />
+          <path d="M3 9h18" />
+          <path d="M9 21V9" />
+        </svg>
       </div>
+      <h2 class="empty-state__title">Paket belum tersedia</h2>
+      <p class="empty-state__desc">
+        Daftar paket langganan sedang dimuat atau belum tersedia saat ini.
+      </p>
     </div>
   }
+
+  <div class="action-bar">
+    @if (selectedSubscriptionPlan()?.subscriptionPlanId) {
+      <div class="action-bar__summary">
+        <span class="action-bar__label">Paket Terpilih</span>
+        <span class="action-bar__value">{{ selectedSubscriptionPlan().nama }}</span>
+      </div>
+    } @else {
+      <div class="action-bar__summary">
+        <span class="action-bar__label">Pilihan</span>
+        <span class="action-bar__value text-muted-soft">Belum ada paket dipilih</span>
+      </div>
+    }
+
+    <div class="action-bar__actions">
+      <app-button
+        [label]="'Kembali'"
+        [fillButton]="'secondary'"
+        (click)="goBack()"
+      ></app-button>
+
+      <app-button
+        [label]="'Simpan'"
+        [fillButton]="'primary'"
+        [size]="'md'"
+        (click)="register()"
+      ></app-button>
+    </div>
+  </div>
 </div>
-<app-button 
-  class="my-1 mx-1" 
-  [label]="'Simpan'" 
-  [fillButton]="'primary'"
-  (click)="register()"
-></app-button>

@@ -1,58 +1,111 @@
-<form [formGroup]="form" (ngSubmit)="onSubmit()" class="row m-0">
-  <div class="col-6">
-    <app-input-form 
-      titleInput="Nama Tenant" 
-      [required]="true" 
-      placeholder="Masukkan nama tenant"
-      type="text" 
-      [errorMessage]="'Isi nama tenant terlebih dahulu'"
-      [inputControl]="form.controls.nama"
-    ></app-input-form>
-    <app-input-form 
-      titleInput="Email Bisnis" 
-      [required]="true" 
-      placeholder="Masukkan email bisnis"
-      type="text" 
-      [errorMessage]="'Isi email bisnis terlebih dahulu'"
-      [inputControl]="form.controls.email"
-    ></app-input-form>
-    <app-input-form 
-      titleInput="Alamat" 
-      placeholder="Masukkan alamat"
-      type="text" 
-      [inputControl]="form.controls.alamat"
-    ></app-input-form>
-    <app-input-form 
-      titleInput="No. HP" 
-      placeholder="Masukkan no. HP"
-      type="text" 
-      [inputControl]="form.controls.noHP"
-    ></app-input-form>
-    <app-input-form 
-      titleInput="No. WA" 
-      placeholder="Masukkan no. WA"
-      type="text" 
-      [inputControl]="form.controls.noWA"
-    ></app-input-form>
-    <app-button 
-      class="my-1 mx-1" 
-      [disabled]="!form.valid" 
-      [label]="'Simpan'" 
-      [type]="'submit'"
-      [fillButton]="'primary'"
-    ></app-button>
-  </div>
-  <div class="col-6">
-    <app-select-form
-      titleInput="Timezones"
-      [required]="true"
-      placeholder="Pilih zona waktu"
-      errorMessage="Pilih zona waktu terlebih dahulu"
-      [options]="timezones"
-      bindLabel="name"
-      bindValue="id"
-      [inputControl]="form.controls.timezone"
-      (selectionChange)="onTimezoneSelected($event)"
-    />
-  </div>
-</form>
+<div class="app-container app-container--md fade-in-up">
+  <nav class="ui-stepper" aria-label="Tahapan pendaftaran">
+    <div class="ui-stepper__step is-active" aria-current="step">
+      <span class="ui-stepper__index">1</span>
+      <span class="ui-stepper__label">Informasi Tenant</span>
+    </div>
+    <span class="ui-stepper__connector" aria-hidden="true"></span>
+    <div class="ui-stepper__step">
+      <span class="ui-stepper__index">2</span>
+      <span class="ui-stepper__label">Pilih Paket</span>
+    </div>
+  </nav>
+
+  <header class="page-header">
+    <h1 class="page-header__title">Daftar Tenant Baru</h1>
+    <p class="page-header__subtitle">
+      Lengkapi profil bisnis Anda untuk mulai menggunakan layanan kami.
+    </p>
+  </header>
+
+  <form [formGroup]="form" (ngSubmit)="onSubmit()" class="surface-card">
+    <div class="surface-card__body">
+      <section class="form-section">
+        <div class="form-section__header">
+          <h2 class="form-section__title">Identitas Bisnis</h2>
+          <p class="form-section__desc">Informasi utama tenant dan zona waktu operasional.</p>
+        </div>
+
+        <div class="form-grid">
+          <app-input-form
+            titleInput="Nama Tenant"
+            [required]="true"
+            placeholder="Masukkan nama tenant"
+            type="text"
+            [errorMessage]="'Isi nama tenant terlebih dahulu'"
+            [inputControl]="form.controls.nama"
+          ></app-input-form>
+
+          <app-input-form
+            titleInput="Email Bisnis"
+            [required]="true"
+            placeholder="Masukkan email bisnis"
+            type="text"
+            [errorMessage]="'Isi email bisnis terlebih dahulu'"
+            [inputControl]="form.controls.email"
+          ></app-input-form>
+
+          <div class="form-grid__full">
+            <app-select-form
+              titleInput="Timezones"
+              [required]="true"
+              placeholder="Pilih zona waktu"
+              errorMessage="Pilih zona waktu terlebih dahulu"
+              [options]="timezones"
+              bindLabel="name"
+              bindValue="id"
+              [inputControl]="form.controls.timezone"
+              (selectionChange)="onTimezoneSelected($event)"
+            />
+          </div>
+        </div>
+      </section>
+
+      <section class="form-section">
+        <div class="form-section__header">
+          <h2 class="form-section__title">Kontak &amp; Alamat</h2>
+          <p class="form-section__desc">Nomor yang dapat dihubungi dan lokasi bisnis Anda.</p>
+        </div>
+
+        <div class="form-grid">
+          <div class="form-grid__full">
+            <app-input-form
+              titleInput="Alamat"
+              placeholder="Masukkan alamat"
+              type="text"
+              [inputControl]="form.controls.alamat"
+            ></app-input-form>
+          </div>
+
+          <app-input-form
+            titleInput="No. HP"
+            placeholder="Masukkan no. HP"
+            type="text"
+            [inputControl]="form.controls.noHP"
+          ></app-input-form>
+
+          <app-input-form
+            titleInput="No. WA"
+            placeholder="Masukkan no. WA"
+            type="text"
+            [inputControl]="form.controls.noWA"
+          ></app-input-form>
+        </div>
+      </section>
+    </div>
+
+    <div class="surface-card__footer">
+      <p class="ui-hint">
+        Perubahan formulir disimpan otomatis sebagai draf.
+      </p>
+
+      <app-button
+        [disabled]="!form.valid"
+        [label]="'Simpan'"
+        [type]="'submit'"
+        [fillButton]="'primary'"
+        [size]="'lg'"
+      ></app-button>
+    </div>
+  </form>
+</div>

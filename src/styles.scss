@@ -1,1 +1,13 @@
-/* You can add global styles to this file, and also import other style files */
+// ============================================================================
+// Global Stylesheet Entry Point
+// All design tokens, base rules, layout primitives, components, and utilities
+// are imported once here for global reuse across the entire app.
+// ============================================================================
+
+@use 'styles/tokens';
+@use 'styles/base';
+@use 'styles/layout';
+@use 'styles/forms';
+@use 'styles/buttons';
+@use 'styles/cards';
+@use 'styles/utilities';
