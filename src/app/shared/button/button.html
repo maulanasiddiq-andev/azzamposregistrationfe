@@ -1,0 +1,17 @@
+<button
+  class="btn btn-lg btn-action d-flex justify-content-center align-items-center btn-height rounded"
+  [class]="fillClass()"
+  [class.w-100]="fullWidth()"
+  [class.px-2]="showIconOnly()"
+  [class.px-3]="!showIconOnly()"
+  [attr.type]="type()"
+  [disabled]="disabled()"
+>
+  @if (iconShow()) {
+    <i [class]="iconName()"></i>
+  }
+
+  @if (!showIconOnly()) {
+    <p class="label-cos border-none" [class.font-14]="isWa()">{{ label() }}</p>
+  }
+</button>

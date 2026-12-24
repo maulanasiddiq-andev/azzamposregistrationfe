@@ -1,0 +1,53 @@
+<div class="form-group" [class.mb-cos]="padding()">
+  @if (titleInput()) {
+    <label class="form-control-label d-flex">
+      <p
+        class="text-capitalize font-14 fw-semi-bold mt-0 mb-1 me-1 title-cos"
+        [class.fw-normal]="isWa()"
+      >
+        {{ titleInput() }}
+      </p>
+
+      @if (required()) {
+        <span class="text-danger me-1">*</span>
+      }
+    </label>
+  }
+
+  @if (!disabled()) {
+    <div class="input-group input-group-merge">
+      <select
+        class="form-select"
+        [attr.name]="name()"
+        [formControl]="inputControl()"
+        [class.is-invalid]="isShowError()"
+        [ngClass]="{ 'font-12 wa-padding wa-custom-border': isWa() }"
+      >
+        <option [ngValue]="''" disabled>{{ placeholder() }}</option>
+        @for (option of options(); track getValue(option)) {
+          <option [ngValue]="getValue(option)">{{ getLabel(option) }}</option>
+        }
+      </select>
+    </div>
+  } @else {
+    <div class="input-group input-group-merge">
+      <input
+        class="form-control"
+        disabled
+        type="text"
+        [attr.name]="name()"
+        [attr.placeholder]="placeholder()"
+        [value]="valuetext() ?? ''"
+        [ngClass]="{ 'wa-padding wa-custom-border font-12': isWa() }"
+      />
+    </div>
+  }
+
+  @if (isShowError()) {
+    <div class="text-danger font-13">{{ errorMessage() }}</div>
+  }
+
+  @if (desc()) {
+    <p class="text-muted font-12 mt-1 fw-light" [class.mb-0]="isWa()">{{ desc() }}</p>
+  }
+</div>

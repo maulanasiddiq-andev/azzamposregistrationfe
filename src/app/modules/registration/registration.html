@@ -1,0 +1,58 @@
+<form [formGroup]="form" (ngSubmit)="onSubmit()" class="row m-0">
+  <div class="col-6">
+    <app-input-form 
+      titleInput="Nama Tenant" 
+      [required]="true" 
+      placeholder="Masukkan nama tenant"
+      type="text" 
+      [errorMessage]="'Isi nama tenant terlebih dahulu'"
+      [inputControl]="form.controls.nama"
+    ></app-input-form>
+    <app-input-form 
+      titleInput="Email Bisnis" 
+      [required]="true" 
+      placeholder="Masukkan email bisnis"
+      type="text" 
+      [errorMessage]="'Isi email bisnis terlebih dahulu'"
+      [inputControl]="form.controls.email"
+    ></app-input-form>
+    <app-input-form 
+      titleInput="Alamat" 
+      placeholder="Masukkan alamat"
+      type="text" 
+      [inputControl]="form.controls.alamat"
+    ></app-input-form>
+    <app-input-form 
+      titleInput="No. HP" 
+      placeholder="Masukkan no. HP"
+      type="text" 
+      [inputControl]="form.controls.noHP"
+    ></app-input-form>
+    <app-input-form 
+      titleInput="No. WA" 
+      placeholder="Masukkan no. WA"
+      type="text" 
+      [inputControl]="form.controls.noWA"
+    ></app-input-form>
+    <app-button 
+      class="my-1 mx-1" 
+      [disabled]="!form.valid" 
+      [label]="'Simpan'" 
+      [type]="'submit'"
+      [fillButton]="'primary'"
+    ></app-button>
+  </div>
+  <div class="col-6">
+    <app-select-form
+      titleInput="Timezones"
+      [required]="true"
+      placeholder="Pilih zona waktu"
+      errorMessage="Pilih zona waktu terlebih dahulu"
+      [options]="timezones"
+      bindLabel="name"
+      bindValue="id"
+      [inputControl]="form.controls.timezone"
+      (selectionChange)="onTimezoneSelected($event)"
+    />
+  </div>
+</form>

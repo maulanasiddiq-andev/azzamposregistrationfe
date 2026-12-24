@@ -1,0 +1,94 @@
+<div class="form-group" [class.mb-cos]="padding()">
+  @if (titleInput()) {
+    <label class="form-control-label d-flex">
+      <p
+        class="text-capitalize font-14 fw-semi-bold mt-0 mb-1 me-1 title-cos"
+        [class.fw-normal]="isWa()"
+      >
+        {{ titleInput() }}
+      </p>
+
+      @if (required()) {
+        <span class="text-danger me-1">*</span>
+      }
+
+      <!-- @if (infoIcon()) {
+        <i
+          class="ri-information-line info-cos"
+          [ngbTooltip]="tooltipMessage()"
+          tooltipClass="tooltip-cos"
+        ></i>
+      } -->
+    </label>
+  }
+
+  @if (!disabled()) {
+    <div class="input-group input-group-merge">
+      @if (type() !== 'number' && !isInputTelephone()) {
+        <input
+          class="form-control"
+          [attr.name]="name()"
+          [attr.placeholder]="placeholder()"
+          [attr.autocomplete]="autoComplete()"
+          [type]="isPasswordType() ? (showPassword() ? 'text' : 'password') : type()"
+          [formControl]="inputControl()"
+          [class.is-invalid]="isShowError()"
+          [ngClass]="{ 'font-12 wa-padding wa-custom-border': isWa() }"
+        />
+      } @else if (type() === 'tel' && isInputTelephone()) {
+        <input
+          class="form-control"
+          type="tel"
+          integer-only
+          appPhoneFormat
+          [attr.name]="name()"
+          [attr.placeholder]="placeholder()"
+          [attr.autocomplete]="autoComplete()"
+          [formControl]="inputControl()"
+          [class.is-invalid]="isShowError()"
+          [ngClass]="{ 'font-12 wa-padding wa-custom-border': isWa() }"
+        />
+      } @else if (type() === 'number') {
+        <input
+          class="form-control"
+          integer-only
+          [type]="returnNumber() ? 'number' : 'text'"
+          [attr.name]="name()"
+          [attr.placeholder]="placeholder()"
+          [attr.autocomplete]="autoComplete()"
+          [formControl]="inputControl()"
+          [class.is-invalid]="isShowError()"
+          [ngClass]="{ 'font-12 wa-padding wa-custom-border': isWa() }"
+        />
+      }
+
+      @if (buttonShowPassword()) {
+        <div class="input-group-text" (click)="togglePasswordVisibility()">
+          <span class="ri-eye-line cursor-pointer" [class.d-none]="!showPassword()"></span>
+          <span class="ri-eye-off-line cursor-pointer" [class.d-none]="showPassword()"></span>
+        </div>
+      }
+    </div>
+  } @else {
+    <div class="input-group input-group-merge">
+      <input
+        class="form-control"
+        disabled
+        [type]="type()"
+        [attr.name]="name()"
+        [attr.placeholder]="placeholder()"
+        [attr.autocomplete]="autoComplete()"
+        [value]="valuetext() ?? ''"
+        [ngClass]="{ 'wa-padding wa-custom-border font-12': isWa() }"
+      />
+    </div>
+  }
+
+  @if (isShowError()) {
+    <div class="text-danger font-13">{{ errorMessage() }}</div>
+  }
+
+  @if (desc()) {
+    <p class="text-muted font-12 mt-1 fw-light" [class.mb-0]="isWa()">{{ desc() }}</p>
+  }
+</div>

@@ -1,0 +1,35 @@
+<div class="row m-0 py-2">
+  @for (item of subscriptionPlan().items; track item.subscriptionPlanId) {
+    <div class="col-3">
+      <div 
+        class="card card-modern border-0 shadow-sm rounded-4 overflow-hidden" 
+        style="width: 20rem;" 
+        [class.card-selected]="item.subscriptionPlanId === selectedSubscriptionPlan()?.subscriptionPlanId"
+      >
+        <img src="https://picsum.photos/640/360" class="card-img-top" alt="Cover">
+        <div class="card-body p-4">
+          @if (item.isTrial) {
+            <span class="badge rounded-pill text-bg-primary mb-2">Trial</span>
+          }
+
+          <h5 class="card-title fw-bold">{{ item.nama }}</h5>
+          @if (!item.isTrial) {
+            <p class="card-text text-secondary">{{ item.harga }}</p>
+          }
+
+          <p class="card-text">Aktif {{ item.masaAktif }} Hari</p>
+
+          <div class="d-flex gap-2">
+            <button class="btn btn-primary rounded-pill px-4" (click)="onSelectSubscriptionPlan(item)">Pilih</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  }
+</div>
+<app-button 
+  class="my-1 mx-1" 
+  [label]="'Simpan'" 
+  [fillButton]="'primary'"
+  (click)="register()"
+></app-button>

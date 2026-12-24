@@ -1,0 +1,14 @@
+select.form-select {
+  color: var(--bs-body-color, #212529);
+  background-color: var(--bs-body-bg, #fff);
+
+  option {
+    color: #212529;
+    background-color: #fff;
+  }
+
+  // the disabled placeholder is often styled very faintly
+  option:disabled {
+    color: #6c757d;
+  }
+}
