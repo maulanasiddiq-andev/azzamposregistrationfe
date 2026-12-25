@@ -45,6 +45,12 @@ export class Registration implements OnInit {
     const savedData = this.#localStorageService.getItem('registrationFormData');
     const parsedData = savedData ? JSON.parse(savedData) as TenantSubscriptionRegistration : null;
 
+    const rawTimezone = parsedData?.timezone as string | number | undefined;
+    const savedTimezone =
+      typeof rawTimezone === 'number'
+        ? (this.timezones.find((tz) => tz.id === rawTimezone)?.name ?? '')
+        : (rawTimezone ?? '');
+
     return this.#fb.group({
       nama: [parsedData?.nama || '', Validators.required],
       subDomain: [parsedData?.subDomain || ''],
@@ -61,7 +67,7 @@ export class Registration implements OnInit {
       NPWP: [parsedData?.npwp || ''],
       email: [parsedData?.email || '', Validators.required],
       joinDate: [new Date()],
-      timezone: [parsedData?.timezone || ''],
+      timezone: [savedTimezone],
       timezoneName: [parsedData?.timezoneName || ''],
       subscriptionPlanId: [parsedData?.subscriptionPlanId || ''],
       masaAktif: [parsedData?.masaAktif || 0]
