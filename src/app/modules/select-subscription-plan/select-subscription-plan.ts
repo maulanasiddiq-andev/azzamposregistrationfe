@@ -8,6 +8,7 @@ import { ButtonComponent } from '../../shared/button/button';
 import { LocalStorageService } from '../../core/service/local-storage-service';
 import { TenantSubscriptionRegistration } from '../../core/model/subscription/tenant-subscription-registration';
 import { Location } from '@angular/common';
+import { Router } from '@angular/router';
 import { LoadingService } from '../../core/service/loading-service';
 
 @Component({
@@ -18,6 +19,7 @@ import { LoadingService } from '../../core/service/loading-service';
 })
 export class SelectSubscriptionPlan implements OnInit, AfterViewInit {
   readonly #location = inject(Location);
+  readonly #router = inject(Router);
   readonly #localStorageService = inject(LocalStorageService);
   readonly #registrationService = inject(RegistrationService);
   readonly #subscriptionPlanService = inject(SubscriptionService);
@@ -84,10 +86,18 @@ export class SelectSubscriptionPlan implements OnInit, AfterViewInit {
   register() {
     if (this.loadingService.isSubmitting()) return;
 
+    const email = this.registrationData().email;
+
     this.#registrationService.register(this.registrationData())
       .subscribe((result) => {
         if (result.succeeded) {
-          console.log(result.data)
+          this.#localStorageService.removeItem('registrationFormData');
+          this.#registrationService.reset();
+          this.#registrationService.markCompleted();
+          this.#router.navigate(['/confirmation'], {
+            replaceUrl: true,
+            state: { email },
+          });
         }
       });
   }

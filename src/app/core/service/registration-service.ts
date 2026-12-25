@@ -18,6 +18,7 @@ export class RegistrationService {
   );
 
   readonly profile = this._profile.asReadonly();
+  readonly #completedRegistration = signal(false);
 
   // update top-level fields
   patch(changes: Partial<TenantSubscriptionRegistration>) {
@@ -32,6 +33,16 @@ export class RegistrationService {
   // back to the default values
   reset() {
     this._profile.set(new TenantSubscriptionRegistration());
+  }
+
+  markCompleted() {
+    this.#completedRegistration.set(true);
+  }
+
+  consumeCompleted(): boolean {
+    const completed = this.#completedRegistration();
+    this.#completedRegistration.set(false);
+    return completed;
   }
 
   register(tenantSubscriptionRegistration: TenantSubscriptionRegistration): Observable<BaseResponse<TenantSubscription>> {

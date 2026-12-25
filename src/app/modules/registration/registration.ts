@@ -28,9 +28,18 @@ export class Registration implements OnInit {
     { id: 4, name: 'Asia/Jayapura' },
   ];
 
+  readonly #disableBackFromNav =
+    (this.router.currentNavigation()?.extras.state as Record<string, unknown> | undefined)?.['disableBack'] === true;
+
+  readonly #onPopState = () => {
+    window.history.pushState({ disableBack: true }, '', window.location.href);
+  };
+
   form!: ReturnType<typeof this.buildForm>;
 
   ngOnInit() {
+    this.setupBackNavigationGuard();
+
     this.form = this.buildForm();
 
     this.form.valueChanges
@@ -39,6 +48,22 @@ export class Registration implements OnInit {
         const jsonData = JSON.stringify(value);
         this.#localStorageService.setItem('registrationFormData', jsonData); 
       });
+  }
+
+  private setupBackNavigationGuard() {
+    const completed = this.registrationService.consumeCompleted();
+    const state = window.history.state as Record<string, unknown> | null | undefined;
+    const shouldDisableBack =
+      this.#disableBackFromNav || completed || state?.['disableBack'] === true;
+
+    if (!shouldDisableBack) return;
+
+    // Push a guard entry to keep the user on /registration and drop forward history.
+    window.history.pushState({ disableBack: true }, '', window.location.href);
+    window.addEventListener('popstate', this.#onPopState);
+    this.#destroyRef.onDestroy(() => {
+      window.removeEventListener('popstate', this.#onPopState);
+    });
   }
 
   private buildForm() {

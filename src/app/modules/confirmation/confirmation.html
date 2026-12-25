@@ -1,0 +1,71 @@
+<div class="app-container app-container--sm fade-in-up">
+  <nav class="ui-stepper" aria-label="Tahapan pendaftaran">
+    <div class="ui-stepper__step is-completed">
+      <span class="ui-stepper__index" aria-hidden="true">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M20 6 9 17l-5-5" />
+        </svg>
+      </span>
+      <span class="ui-stepper__label">Informasi Tenant</span>
+    </div>
+    <span class="ui-stepper__connector is-completed" aria-hidden="true"></span>
+    <div class="ui-stepper__step is-completed">
+      <span class="ui-stepper__index" aria-hidden="true">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M20 6 9 17l-5-5" />
+        </svg>
+      </span>
+      <span class="ui-stepper__label">Pilih Paket</span>
+    </div>
+    <span class="ui-stepper__connector is-completed" aria-hidden="true"></span>
+    <div class="ui-stepper__step is-active" aria-current="step">
+      <span class="ui-stepper__index">3</span>
+      <span class="ui-stepper__label">Konfirmasi</span>
+    </div>
+  </nav>
+
+  <section class="surface-card confirmation-card">
+    <div class="surface-card__body confirmation-card__body">
+      <div class="confirmation-card__icon" aria-hidden="true">
+        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M20 6 9 17l-5-5" />
+        </svg>
+      </div>
+
+      <h1 class="confirmation-card__title">Terima Kasih atas Pendaftaran Anda!</h1>
+      <p class="confirmation-card__subtitle">
+        Pendaftaran tenant Anda telah berhasil kami terima. Terima kasih telah mempercayakan layanan kami untuk kebutuhan bisnis Anda.
+      </p>
+
+      <div class="confirmation-card__notice" role="status">
+        <span class="confirmation-card__notice-icon" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect width="20" height="16" x="2" y="4" rx="2" />
+            <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+          </svg>
+        </span>
+        <div class="confirmation-card__notice-content">
+          <p class="confirmation-card__notice-title">Silakan periksa email Anda</p>
+          <p class="confirmation-card__notice-text">
+            Kami telah mengirimkan informasi pendaftaran dan instruksi langkah selanjutnya ke
+            @if (email()) {
+              <strong>{{ email() }}</strong>.
+            } @else {
+              alamat email yang Anda daftarkan.
+            }
+            Apabila belum terlihat di kotak masuk, mohon cek folder spam atau promosi.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <div class="surface-card__footer confirmation-card__footer">
+      <app-button
+        [label]="'Kembali ke Pendaftaran'"
+        [fillButton]="'primary'"
+        [size]="'lg'"
+        (click)="goToRegistration()"
+      ></app-button>
+    </div>
+  </section>
+</div>

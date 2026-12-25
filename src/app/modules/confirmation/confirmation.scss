@@ -1,0 +1,78 @@
+.confirmation-card__body {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.confirmation-card__icon {
+  width: 4.5rem;
+  height: 4.5rem;
+  margin-bottom: var(--space-6);
+  border-radius: var(--radius-pill);
+  background-color: var(--color-success-soft);
+  border: 1.5px solid var(--color-success-border);
+  color: var(--color-success-text);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.confirmation-card__title {
+  font-size: clamp(1.375rem, 2.5vw, 1.75rem);
+  font-weight: var(--fw-bold);
+  letter-spacing: -0.025em;
+  color: var(--color-text);
+  margin-bottom: var(--space-3);
+}
+
+.confirmation-card__subtitle {
+  font-size: var(--text-md);
+  line-height: var(--lh-relaxed);
+  color: var(--color-text-secondary);
+  max-width: 30rem;
+  margin-bottom: var(--space-6);
+}
+
+.confirmation-card__notice {
+  width: 100%;
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+  padding: var(--space-4) var(--space-5);
+  border-radius: var(--radius-lg);
+  background-color: var(--color-primary-soft);
+  border: 1px solid var(--color-primary-border);
+  text-align: left;
+}
+
+.confirmation-card__notice-icon {
+  color: var(--color-primary);
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.confirmation-card__notice-content {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.confirmation-card__notice-title {
+  font-size: var(--text-base);
+  font-weight: var(--fw-semibold);
+  color: var(--color-text);
+  margin: 0;
+}
+
+.confirmation-card__notice-text {
+  font-size: var(--text-sm);
+  line-height: var(--lh-normal);
+  color: var(--color-text-secondary);
+  margin: 0;
+  word-break: break-word;
+}
+
+.confirmation-card__footer {
+  justify-content: center;
+}
