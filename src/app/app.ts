@@ -1,9 +1,10 @@
 import { Component, inject, signal } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
 import { LoadingService } from './core/service/loading-service';
+import { ToastComponent } from './shared/toast/toast';
 
 @Component({
-  imports: [RouterOutlet],
+  imports: [RouterOutlet, ToastComponent],
   selector: 'app-root',
   styleUrl: './app.scss',
   templateUrl: './app.html',
