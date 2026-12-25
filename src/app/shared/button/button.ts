@@ -15,6 +15,8 @@ export class ButtonComponent {
   readonly fillButton = input<string>('primary');
   readonly fillBorder = input<string>();
   readonly disabled = input(false);
+  readonly loading = input(false);
+  readonly loadingLabel = input<string>();
   readonly iconShow = input(false);
   readonly iconName = input<string>();
   readonly isWa = input(false);
@@ -22,4 +24,7 @@ export class ButtonComponent {
 
   protected readonly fillClass = computed(() => `ui-btn--${this.fillButton() || 'primary'}`);
   protected readonly sizeClass = computed(() => `ui-btn--${this.size() || 'md'}`);
+  protected readonly displayLabel = computed(() =>
+    this.loading() && this.loadingLabel() ? this.loadingLabel() : this.label(),
+  );
 }

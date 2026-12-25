@@ -8,6 +8,7 @@ import { ButtonComponent } from '../../shared/button/button';
 import { LocalStorageService } from '../../core/service/local-storage-service';
 import { TenantSubscriptionRegistration } from '../../core/model/subscription/tenant-subscription-registration';
 import { Location } from '@angular/common';
+import { LoadingService } from '../../core/service/loading-service';
 
 @Component({
   imports: [ButtonComponent],
@@ -20,12 +21,14 @@ export class SelectSubscriptionPlan implements OnInit, AfterViewInit {
   readonly #localStorageService = inject(LocalStorageService);
   readonly #registrationService = inject(RegistrationService);
   readonly #subscriptionPlanService = inject(SubscriptionService);
+  protected readonly loadingService = inject(LoadingService);
 
   registrationData = signal<TenantSubscriptionRegistration>(new TenantSubscriptionRegistration());
   subscriptionPlan = signal<SearchResponse<SubscriptionPlan>>(new SearchResponse<SubscriptionPlan>());
   subscriptionPlanSearchParams = new SearchParams();
 
   selectedSubscriptionPlan = signal<SubscriptionPlan>(new SubscriptionPlan());
+  readonly skeletonCards = [1, 2, 3];
 
   ngOnInit() {
     const savedData = this.#localStorageService.getItem('registrationFormData');
@@ -50,16 +53,13 @@ export class SelectSubscriptionPlan implements OnInit, AfterViewInit {
   }
 
   getSubscriptionPlans() {
-    // const jsonSearch = JSON.stringify(this.subscriptionPlanSearchParams);
-    // this.#localStorage.setItem('subscriptionPlanSearchParams', jsonSearch);
-
     this.#subscriptionPlanService.getSubscriptionPlans(this.subscriptionPlanSearchParams)
       .subscribe((result) => {
         if (result.succeeded) {
           this.subscriptionPlan.set(result.data);
 
           if (this.registrationData().subscriptionPlanId) {
-            const selectedPlan = result.data.items.find((plan) => plan.subscriptionPlanId === this.registrationData().subscriptionPlanId);
+            const selectedPlan = result.data.items?.find((plan) => plan.subscriptionPlanId === this.registrationData().subscriptionPlanId);
             if (selectedPlan) {
               this.selectedSubscriptionPlan.set(selectedPlan);
             }
@@ -82,6 +82,8 @@ export class SelectSubscriptionPlan implements OnInit, AfterViewInit {
   }
 
   register() {
+    if (this.loadingService.isSubmitting()) return;
+
     this.#registrationService.register(this.registrationData())
       .subscribe((result) => {
         if (result.succeeded) {

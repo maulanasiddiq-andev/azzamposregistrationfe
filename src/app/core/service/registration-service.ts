@@ -2,7 +2,8 @@
 import { inject, Injectable, signal } from '@angular/core';
 import { TenantSubscriptionRegistration } from '../model/subscription/tenant-subscription-registration';
 import { environment } from '../../../environments/environment';
-import { HttpClient } from '@angular/common/http';
+import { HttpClient, HttpContext } from '@angular/common/http';
+import { LOADING_MESSAGE } from '../interceptor/loading-interceptor';
 import { Observable } from 'rxjs';
 import { BaseResponse } from '../model/wrappers/base-response';
 import { TenantSubscription } from '../model/subscription/tenant-subscription';
@@ -34,6 +35,15 @@ export class RegistrationService {
   }
 
   register(tenantSubscriptionRegistration: TenantSubscriptionRegistration): Observable<BaseResponse<TenantSubscription>> {
-    return this.#http.post<BaseResponse<TenantSubscription>>(this.apiUrl, tenantSubscriptionRegistration)
+    const context = new HttpContext().set(
+      LOADING_MESSAGE,
+      'Mohon tunggu sebentar, kami sedang memproses akun tenant Anda.',
+    );
+
+    return this.#http.post<BaseResponse<TenantSubscription>>(
+      this.apiUrl,
+      tenantSubscriptionRegistration,
+      { context },
+    );
   }
 }

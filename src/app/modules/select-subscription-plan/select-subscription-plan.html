@@ -22,7 +22,31 @@
     </p>
   </header>
 
-  @if (subscriptionPlan().items?.length) {
+  @if (loadingService.isFetching()) {
+    <div class="plan-grid" role="status" aria-live="polite" aria-busy="true">
+      <span class="sr-only">Memuat daftar paket langganan...</span>
+      @for (placeholder of skeletonCards; track placeholder) {
+        <div class="ui-card" aria-hidden="true">
+          <div class="ui-skeleton ui-skeleton--media"></div>
+          <div class="plan-card__body">
+            <div class="ui-skeleton ui-skeleton--title"></div>
+            <div class="ui-skeleton ui-skeleton--price"></div>
+            <div class="ui-skeleton ui-skeleton--text ui-skeleton--text-sm"></div>
+
+            <div class="plan-card-skeleton__features">
+              <div class="ui-skeleton ui-skeleton--text"></div>
+              <div class="ui-skeleton ui-skeleton--text ui-skeleton--text-md"></div>
+              <div class="ui-skeleton ui-skeleton--text"></div>
+            </div>
+
+            <div class="plan-card__footer">
+              <div class="ui-skeleton ui-skeleton--button"></div>
+            </div>
+          </div>
+        </div>
+      }
+    </div>
+  } @else if (subscriptionPlan().items?.length) {
     <div class="plan-grid">
       @for (item of subscriptionPlan().items; track item.subscriptionPlanId) {
         <article
@@ -127,13 +151,17 @@
       <app-button
         [label]="'Kembali'"
         [fillButton]="'secondary'"
+        [disabled]="loadingService.isSubmitting()"
         (click)="goBack()"
       ></app-button>
 
       <app-button
         [label]="'Simpan'"
+        [loadingLabel]="'Menyimpan...'"
         [fillButton]="'primary'"
         [size]="'md'"
+        [disabled]="loadingService.isFetching()"
+        [loading]="loadingService.isSubmitting()"
         (click)="register()"
       ></app-button>
     </div>

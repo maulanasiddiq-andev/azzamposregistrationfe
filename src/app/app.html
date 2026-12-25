@@ -25,3 +25,17 @@
     &copy; Inovasy &middot; Platform Pendaftaran Tenant
   </footer>
 </div>
+
+@if (loadingService.isSubmitting()) {
+  <div class="ui-loading-overlay" role="status" aria-live="assertive" aria-busy="true">
+    <div class="ui-loading-card">
+      <div class="ui-loading-card__ring">
+        <span class="ui-spinner ui-spinner--lg ui-spinner--primary" aria-hidden="true"></span>
+      </div>
+      <div>
+        <h2 class="ui-loading-card__title">Memproses Data</h2>
+        <p class="ui-loading-card__desc">{{ loadingService.message() }}</p>
+      </div>
+    </div>
+  </div>
+}

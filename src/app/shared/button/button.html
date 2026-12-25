@@ -4,14 +4,18 @@
   [class.ui-btn--full]="fullWidth()"
   [class.ui-btn--icon]="showIconOnly()"
   [class.ui-btn--pill]="pill()"
+  [class.is-loading]="loading()"
   [attr.type]="type()"
-  [disabled]="disabled()"
+  [attr.aria-busy]="loading() ? 'true' : null"
+  [disabled]="disabled() || loading()"
 >
-  @if (iconShow()) {
+  @if (loading()) {
+    <span class="ui-spinner ui-spinner--sm" aria-hidden="true"></span>
+  } @else if (iconShow()) {
     <i [class]="iconName()" aria-hidden="true"></i>
   }
 
   @if (!showIconOnly()) {
-    <span class="ui-btn__label" [class.font-14]="isWa()">{{ label() }}</span>
+    <span class="ui-btn__label" [class.font-14]="isWa()">{{ displayLabel() }}</span>
   }
 </button>
