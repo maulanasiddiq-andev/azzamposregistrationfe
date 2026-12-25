@@ -90,13 +90,31 @@ export class Registration implements OnInit {
       headerLaporan: [parsedData?.headerLaporan || ''],
       logo: [parsedData?.logo || ''],
       NPWP: [parsedData?.npwp || ''],
-      email: [parsedData?.email || '', Validators.required],
+      email: [
+        parsedData?.email || '',
+        [
+          Validators.required,
+          Validators.email,
+          Validators.pattern(/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/),
+        ],
+      ],
       joinDate: [new Date()],
       timezone: [savedTimezone],
       timezoneName: [parsedData?.timezoneName || ''],
       subscriptionPlanId: [parsedData?.subscriptionPlanId || ''],
       masaAktif: [parsedData?.masaAktif || 0]
     })
+  }
+
+  get emailErrorMessage(): string {
+    const emailControl = this.form.controls.email;
+    if (emailControl.hasError('required')) {
+      return 'Isi email bisnis terlebih dahulu';
+    }
+    if (emailControl.hasError('email') || emailControl.hasError('pattern')) {
+      return 'Format email tidak valid';
+    }
+    return '';
   }
 
   onTimezoneSelected(timezone: { id: number; name: string; } | null) {

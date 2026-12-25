@@ -84,7 +84,7 @@ export class SelectSubscriptionPlan implements OnInit, AfterViewInit {
   }
 
   register() {
-    if (this.loadingService.isSubmitting()) return;
+    if (this.loadingService.isSubmitting() || !this.selectedSubscriptionPlan()?.subscriptionPlanId) return;
 
     const email = this.registrationData().email;
 

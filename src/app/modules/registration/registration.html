@@ -45,8 +45,8 @@
             titleInput="Email Bisnis"
             [required]="true"
             placeholder="Masukkan email bisnis"
-            type="text"
-            [errorMessage]="'Isi email bisnis terlebih dahulu'"
+            type="email"
+            [errorMessage]="emailErrorMessage"
             [inputControl]="form.controls.email"
           ></app-input-form>
 

@@ -165,7 +165,7 @@
         [loadingLabel]="'Menyimpan...'"
         [fillButton]="'primary'"
         [size]="'md'"
-        [disabled]="loadingService.isFetching()"
+        [disabled]="loadingService.isFetching() || !selectedSubscriptionPlan()?.subscriptionPlanId"
         [loading]="loadingService.isSubmitting()"
         (click)="register()"
       ></app-button>
